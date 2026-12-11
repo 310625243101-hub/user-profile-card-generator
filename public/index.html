@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>User Profile Card Generator</title>
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="page-wrap">
+    <header class="page-header">
+      <h1>User Profile Card Generator</h1>
+      <p>Fill the form — the server processes it and renders a dynamic profile card.</p>
+    </header>
+
+    <main class="layout">
+      <section class="form-panel">
+        <form id="profile-form" novalidate>
+          <label for="name">Name *</label>
+          <input type="text" id="name" name="name" placeholder="e.g. Barani S" required maxlength="60" />
+
+          <label for="bio">Bio</label>
+          <textarea id="bio" name="bio" rows="3" placeholder="A short line about yourself" maxlength="400"></textarea>
+
+          <label for="skills">Skills (comma separated)</label>
+          <input type="text" id="skills" name="skills" placeholder="e.g. Node.js, React, Python" />
+
+          <fieldset class="social-fieldset">
+            <legend>Social Links</legend>
+            <input type="text" name="github" placeholder="GitHub username or URL" />
+            <input type="text" name="linkedin" placeholder="LinkedIn username or URL" />
+            <input type="text" name="twitter" placeholder="Twitter / X username or URL" />
+            <input type="text" name="portfolio" placeholder="Portfolio URL" />
+          </fieldset>
+
+          <button type="submit">Generate Card</button>
+          <p id="form-error" class="form-error" hidden></p>
+        </form>
+      </section>
+
+      <section class="preview-panel">
+        <h2>Live Preview</h2>
+        <div id="result"><p class="placeholder">Your generated card will appear here.</p></div>
+      </section>
+    </main>
+
+    <section class="gallery-section">
+      <h2>All Profiles</h2>
+      <div id="gallery" class="gallery"></div>
+    </section>
+  </div>
+
+<script>
+const form = document.getElementById('profile-form');
+const result = document.getElementById('result');
+const gallery = document.getElementById('gallery');
+const formError = document.getElementById('form-error');
+
+async function loadGallery() {
+  const res = await fetch('/api/profiles');
+  const data = await res.json();
+  if (!data.success || data.profiles.length === 0) {
+    gallery.innerHTML = '<p class="placeholder">No profiles yet — be the first!</p>';
+    return;
+  }
+  gallery.innerHTML = data.profiles
+    .map(
+      (p) => `<a class="gallery-item" href="/card/${p.id}" target="_blank">
+        <img src="${p.avatar}" alt="${p.name}" />
+        <span>${p.name}</span>
+      </a>`
+    )
+    .join('');
+}
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  formError.hidden = true;
+  const formData = new FormData(form);
+  const payload = Object.fromEntries(formData.entries());
+
+  const res = await fetch('/api/profiles', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+  const data = await res.json();
+
+  if (!data.success) {
+    formError.textContent = data.error || 'Something went wrong.';
+    formError.hidden = false;
+    return;
+  }
+
+  result.innerHTML = data.html;
+  form.reset();
+  loadGallery();
+});
+
+loadGallery();
+</script>
+</body>
+</html>

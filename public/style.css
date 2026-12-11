@@ -1,0 +1,239 @@
+:root {
+  --bg: #f4f4fb;
+  --panel: #ffffff;
+  --text: #1e1b2e;
+  --muted: #6b6880;
+  --border: #e6e4f0;
+  --primary: #7c3aed;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.page-wrap {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 32px 20px 64px;
+}
+
+.page-header h1 {
+  margin: 0 0 4px;
+  font-size: 28px;
+}
+
+.page-header p {
+  margin: 0 0 28px;
+  color: var(--muted);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+@media (max-width: 720px) {
+  .layout { grid-template-columns: 1fr; }
+}
+
+.form-panel, .preview-panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 22px;
+}
+
+form label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin: 14px 0 6px;
+}
+
+form input[type="text"], form textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: inherit;
+  background: #fafafe;
+}
+
+form input:focus, form textarea:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+
+.social-fieldset {
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  margin-top: 16px;
+}
+
+.social-fieldset legend {
+  font-size: 13px;
+  font-weight: 600;
+  padding: 0 6px;
+}
+
+.social-fieldset input { margin-bottom: 10px; }
+.social-fieldset input:last-child { margin-bottom: 0; }
+
+button[type="submit"] {
+  margin-top: 18px;
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button[type="submit"]:hover { background: #6d28d9; }
+
+.form-error {
+  color: #dc2626;
+  font-size: 13px;
+  margin-top: 10px;
+}
+
+.preview-panel h2, .gallery-section h2 {
+  margin-top: 0;
+  font-size: 16px;
+}
+
+.placeholder {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* Profile card */
+.profile-card {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+  text-align: center;
+  background: linear-gradient(180deg, #ffffff 0%, #fbfaff 100%);
+}
+
+.profile-avatar {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  border: 3px solid var(--accent, var(--primary));
+}
+
+.profile-name {
+  margin: 12px 0 4px;
+  font-size: 20px;
+}
+
+.profile-bio {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 0 0 14px;
+}
+
+.skill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.skill-pill {
+  background: color-mix(in srgb, var(--accent, var(--primary)) 15%, white);
+  color: var(--accent, var(--primary));
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.skill-pill--empty {
+  background: #f1f1f6;
+  color: var(--muted);
+}
+
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+
+.social-link {
+  font-size: 13px;
+  color: var(--accent, var(--primary));
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.social-link:hover { text-decoration: underline; }
+
+.profile-meta {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 8px;
+}
+
+/* Gallery */
+.gallery-section { margin-top: 32px; }
+
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.gallery-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 90px;
+  text-decoration: none;
+  color: var(--text);
+  font-size: 12px;
+  gap: 6px;
+}
+
+.gallery-item img {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+}
+
+/* Standalone card page */
+.card-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+.card-page-wrap {
+  width: 360px;
+  text-align: center;
+}
+
+.back-link {
+  display: inline-block;
+  margin-top: 16px;
+  font-size: 13px;
+  color: var(--primary);
+  text-decoration: none;
+}

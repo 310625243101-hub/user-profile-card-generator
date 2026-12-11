@@ -1,0 +1,12 @@
+{
+  "name": "profile-card-generator",
+  "version": "1.0.0",
+  "description": "Form-based web app: server processes user profile input and returns a dynamic profile card.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
